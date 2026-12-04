@@ -961,43 +961,6 @@ table.geo-table td:first-child {
     }
 }
 
-/* ============================================================
-   跨栏指路条：洞察页底部一行指向 AIGCE（GEO 服务站）
-   ============================================================ */
-
-.section-cross {
-    width: 100%;
-    margin: 30px 0 0;
-    padding: 20px 24px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.section-cross p {
-    margin: 0;
-    color: #b8b8b8;
-    font-size: 0.93rem;
-    line-height: 1.85;
-}
-
-.section-cross strong {
-    color: #e8e8e8;
-    font-weight: 600;
-}
-
-.section-cross a {
-    color: #8fb4ff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-@media (max-width: 768px) {
-    .section-cross {
-        padding: 18px 20px;
-    }
-}
-
 /* 窄屏：栏目页标题与导语 */
 @media (max-width: 768px) {
     body:not(.article-page) .page-intro {
@@ -1014,11 +977,8 @@ table.geo-table td:first-child {
     }
 }
 
-/* 768 以下：容器块统一留 20px，与蓝色导流条对齐；按钮不再撑满整行 */
+/* 768 以下：按钮不再撑满整行 */
 @media (max-width: 768px) {
-    .section-cross {
-        width: calc(100% - 40px);
-    }
     .topic-go {
         width: auto;
         min-width: 148px;

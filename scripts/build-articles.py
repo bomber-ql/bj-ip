@@ -451,10 +451,6 @@ def build_insights_page(articles: list, built: list) -> None:
   </div>
   <p class="no-articles" id="empty-tip" hidden>该分类下暂无文章。</p>
 
-  <aside class="section-cross">
-    <p><strong>GEO（生成式引擎优化）</strong>的内容不在这里：诊断、KPI、边界、执行与节奏都在 <a href="https://www.aigce.cn/index" target="_blank" rel="noopener">AIGCE</a>，那是我们的 GEO 服务站。</p>
-  </aside>
-
 </main>
 
 <div id="footer-placeholder">{load_partial("footer.html")}</div>
