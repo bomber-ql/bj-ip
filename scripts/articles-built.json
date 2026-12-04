@@ -78,5 +78,45 @@
     "date": "2026-10-29",
     "summary": "12 周时间表：定标体检、修可抓取性、填意图空缺、复测调优。每阶段做什么、交付什么、能看到什么，以及三种三个月不够的情况。",
     "path": "insights/geo-first-90-days.html"
+  },
+  {
+    "id": "di01",
+    "slug": "smart-cabin-config-parity",
+    "title": "配置都到 80% 了，为什么用户记不住你的车",
+    "date": "2026-12-04",
+    "summary": "智舱在新车里的标配率 82.3%，智驾 67.5%，但智驾满意度两年停在 55%。配置不再稀缺，差异转移到了 30–40 万的试验田和 40–50 万的溢价区间。",
+    "path": "insights/smart-cabin-config-parity.html"
+  },
+  {
+    "id": "di02",
+    "slug": "consumer-distrust-brand-story",
+    "title": "消费者不再为故事买单，品牌还剩什么可说",
+    "date": "2026-12-04",
+    "summary": "7344 份问卷里，42.1% 遇到溢价先找平替，只有 23.9% 认「贵有贵的道理」；55.6% 对品牌故事越来越无感。故事没死，但必须排在实据后面。",
+    "path": "insights/consumer-distrust-brand-story.html"
+  },
+  {
+    "id": "di03",
+    "slug": "ai-shopping-trust",
+    "title": "用户信 AI 查资料，不信 AI 做决定",
+    "date": "2026-12-04",
+    "summary": "AI 类应用已有 8.35 亿台设备、同比增 54%，但时长降 18%、频次降 13%。62.8% 的人怀疑推荐立场，只有 13.7% 更信 AI 导购。",
+    "path": "insights/ai-shopping-trust.html"
+  },
+  {
+    "id": "di04",
+    "slug": "double11-growth-structure",
+    "title": "双十一 1.77 万亿，增长只剩 4.8%",
+    "date": "2026-12-04",
+    "summary": "全网 1.7764 万亿、同比 +4.8%，即时零售 891 亿、+33% 贡献几乎全部增量。内容电商流量首次负增长 9%，成交仍涨 6%，增长从抢流量变成抢转化。",
+    "path": "insights/double11-growth-structure.html"
+  },
+  {
+    "id": "di05",
+    "slug": "attention-fragmentation",
+    "title": "一天打开 65 次，内容为什么还留不住人",
+    "date": "2026-12-04",
+    "summary": "日均打开 65.09 次、有效时长 274.72 分钟，一次停留只剩 4.2 分钟。内容要在前 3 秒成立，品牌资产从一支大片变成一组可复用的素材单元。",
+    "path": "insights/attention-fragmentation.html"
   }
 ]

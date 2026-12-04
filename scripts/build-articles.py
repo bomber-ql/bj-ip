@@ -38,6 +38,12 @@ SLUG_MAP = {
     "geo03": "geo-limits",
     "geo04": "geo-keyword-content-distribution",
     "geo05": "geo-first-90-days",
+    # 数据洞察：从公开行业监测里提炼的业务判断
+    "di01": "smart-cabin-config-parity",
+    "di02": "consumer-distrust-brand-story",
+    "di03": "ai-shopping-trust",
+    "di04": "double11-growth-structure",
+    "di05": "attention-fragmentation",
     "article-miqvvmld-1osi": "overseas-brand-global-media",
     "article-mhqo73q0-csd8": "digital-marketing-transformation",
     "article-mhq9eitm-3wrg": "overseas-ecommerce-brand-strategy",
