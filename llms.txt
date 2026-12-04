@@ -38,8 +38,7 @@
 - [AR 互动与数字展厅](https://www.bj-ip.com/services/immersive-experience.html)：AR 扫码互动、数字展厅、互动装置、三维内容
 - [数字人与 AI 内容生产](https://www.bj-ip.com/services/digital-human.html)：数字人形象、虚拟人直播、AIGC 批量生产
 - [全域智能洞察](https://www.bj-ip.com/insights.html)：品牌策略、数据洞察、品牌活动与出海方法论，共 5 篇
-- [GEO 专栏](https://www.bj-ip.com/geo/)：生成式引擎优化，独立栏目。诊断、KPI、边界、执行与三个月节奏，共 5 篇
-- [GEO 服务](https://www.aigce.cn/)：GEO 落地页。官网检测（免费、两分钟）、诊断、内容策略、分发与复测
+- [GEO 服务](https://www.aigce.cn/index)：GEO（生成式引擎优化）落地站。方法论、服务边界、官网检测（免费、两分钟）与复测都在这里
 - [关于我们](https://www.bj-ip.com/vision.html)：团队、愿景与价值观
 - [联系我们](https://www.bj-ip.com/contact.html)：联系方式与地址
 
@@ -50,14 +49,6 @@
 - [数字化营销变革：从传统困境到创新突破](https://www.bj-ip.com/insights/digital-marketing-transformation.html)：数据看板的价值不在看，在于能否让人当场改主意。归因模型怎么选、三层指标怎么定、指标异常时谁做什么，给出一套能落地的框架。
 - [出海电商品牌策略：开启全球市场的成功密码](https://www.bj-ip.com/insights/overseas-ecommerce-brand-strategy.html)：出海电商的分水岭不在选平台，在有没有找到一个现有供给做得够烂的细分。附细分评估四条件、性价比与心价比对比、第一年预算…
 - [医美小会：开启精准高效的营销新路径](https://www.bj-ip.com/insights/medical-aesthetics-marketing.html)：医美小会不是把发布会做小，是把预算集中在二十个最可能成交的人身上。含成本结构、名单筛选四条件、现场两小时流程与 72…
-
-## 内容（GEO 专栏）
-
-- [GEO 官网诊断：一份值钱的报告长什么样](https://www.bj-ip.com/geo/website-audit.html)：判断一份 GEO 诊断值不值钱，看它能不能让你当场决定先做什么。技术体检单与商业诊断书的六个差别，以及该追问服务商的…
-- [GEO 的 KPI 怎么设：三个指标与四种数字游戏](https://www.bj-ip.com/geo/kpi-metrics.html)：GEO 只有三个通行指标：提及率、TOP1/3/10 推荐率、信息准确率。关键是提问集、采样次数、模型范围必须签约前…
-- [GEO 做不到什么：五个不该承诺的效果](https://www.bj-ip.com/geo/limits.html)：保证被提到、控制措辞、承诺排名、一周见效、精确归因——这五件事谁承诺都做不到。讲清 GEO 的边界，以及怎么判断一份…
-- [GEO 执行：关键词、内容与分发怎么做](https://www.bj-ip.com/geo/keyword-content-distribution.html)：AI 的关键词查不到，只能推。从「主词根 × 用户意图」矩阵，到八类内容的引用强度排序，再到垂直媒体 60% 的分发…
-- [GEO 三个月能做什么，不能做什么](https://www.bj-ip.com/geo/first-90-days.html)：12 周时间表：定标体检、修可抓取性、填意图空缺、复测调优。每阶段做什么、交付什么、能看到什么，以及三种三个月不够的…
 
 ## 引用说明
 

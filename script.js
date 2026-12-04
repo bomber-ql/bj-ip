@@ -31,8 +31,6 @@ document.addEventListener('DOMContentLoaded', function() {
             hit = path === '/' || path === '/index.html';
         } else if (href === '/insights.html') {
             hit = path === '/insights.html' || path.startsWith('/insights/');
-        } else if (href === '/geo/') {
-            hit = path.startsWith('/geo/');
         } else if (href === '/services/') {
             hit = path.startsWith('/services/');
         } else {

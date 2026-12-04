@@ -42,7 +42,7 @@ RED, YEL, GRN, DIM, RST = "\033[31m", "\033[33m", "\033[32m", "\033[2m", "\033[0
 
 def pages():
     out = []
-    for p in glob.glob("*.html") + glob.glob("insights/*.html") + glob.glob("services/*.html") + glob.glob("geo/*.html"):
+    for p in glob.glob("*.html") + glob.glob("insights/*.html") + glob.glob("services/*.html"):
         if Path(p).name in SKIP or any(d in p for d in SKIP_DIRS):
             continue
         out.append(p)
