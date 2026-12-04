@@ -50,6 +50,31 @@
       "source": "/article.html",
       "destination": "/insights.html",
       "permanent": true
+    },
+    {
+      "source": "/insights/geo-website-audit.html",
+      "destination": "/geo/website-audit.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/geo-kpi-metrics.html",
+      "destination": "/geo/kpi-metrics.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/geo-limits.html",
+      "destination": "/geo/limits.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/geo-keyword-content-distribution.html",
+      "destination": "/geo/keyword-content-distribution.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/geo-first-90-days.html",
+      "destination": "/geo/first-90-days.html",
+      "permanent": true
     }
   ],
   "headers": [

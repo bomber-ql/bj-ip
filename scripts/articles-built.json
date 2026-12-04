@@ -3,60 +3,90 @@
     "id": "article-miqvvmld-1osi",
     "slug": "overseas-brand-global-media",
     "title": "出海品牌高效链接全球媒体：从关键词到合作增长实战指南",
-    "date": "2025-12-04"
+    "date": "2025-12-04",
+    "summary": "海外媒体关系的关键不是覆盖，是被引用。从垂直媒体起步、第一封邮件怎么写、三层效果怎么衡量，讲清有限预算下怎么建立可累积的媒体资产。",
+    "section": "insights",
+    "path": "insights/overseas-brand-global-media.html"
   },
   {
     "id": "ip01",
     "slug": "ip-creation-framework",
     "title": "IP打造方法论：构建从0到1完整框架的指南",
-    "date": "2025-12-04"
+    "date": "2025-12-04",
+    "summary": "品牌 IP 不是账号，是可传承的人格化资产。从定位三问、内容四象限到变现节奏表，讲清大多数 IP 为什么活不过第四个月。",
+    "section": "insights",
+    "path": "insights/ip-creation-framework.html"
   },
   {
     "id": "article-mhqo73q0-csd8",
     "slug": "digital-marketing-transformation",
     "title": "数字化营销变革：从传统困境到创新突破",
-    "date": "2025-11-08"
+    "date": "2025-11-08",
+    "summary": "数据看板的价值不在看，在于能否让人当场改主意。归因模型怎么选、三层指标怎么定、指标异常时谁做什么，给出一套能落地的框架。",
+    "section": "insights",
+    "path": "insights/digital-marketing-transformation.html"
   },
   {
     "id": "article-mhq9eitm-3wrg",
     "slug": "overseas-ecommerce-brand-strategy",
     "title": "出海电商品牌策略：开启全球市场的成功密码",
-    "date": "2025-11-08"
+    "date": "2025-11-08",
+    "summary": "出海电商的分水岭不在选平台，在有没有找到一个现有供给做得够烂的细分。附细分评估四条件、性价比与心价比对比、第一年预算分配。",
+    "section": "insights",
+    "path": "insights/overseas-ecommerce-brand-strategy.html"
   },
   {
     "id": "article-mhq9lhd6-1xna",
     "slug": "medical-aesthetics-marketing",
     "title": "医美小会：开启精准高效的营销新路径",
-    "date": "2025-11-08"
+    "date": "2025-11-08",
+    "summary": "医美小会不是把发布会做小，是把预算集中在二十个最可能成交的人身上。含成本结构、名单筛选四条件、现场两小时流程与 72 小时跟进。",
+    "section": "insights",
+    "path": "insights/medical-aesthetics-marketing.html"
   },
   {
     "id": "geo01",
-    "slug": "geo-website-audit",
+    "slug": "website-audit",
     "title": "GEO 官网诊断：一份值钱的报告长什么样",
-    "date": "2026-10-29"
+    "date": "2026-10-29",
+    "summary": "判断一份 GEO 诊断值不值钱，看它能不能让你当场决定先做什么。技术体检单与商业诊断书的六个差别，以及该追问服务商的四句话。",
+    "section": "geo",
+    "path": "geo/website-audit.html"
   },
   {
     "id": "geo02",
-    "slug": "geo-kpi-metrics",
+    "slug": "kpi-metrics",
     "title": "GEO 的 KPI 怎么设：三个指标与四种数字游戏",
-    "date": "2026-10-29"
+    "date": "2026-10-29",
+    "summary": "GEO 只有三个通行指标：提及率、TOP1/3/10 推荐率、信息准确率。关键是提问集、采样次数、模型范围必须签约前定死，否则数字不可比。附可写进合同的验收表。",
+    "section": "geo",
+    "path": "geo/kpi-metrics.html"
   },
   {
     "id": "geo03",
-    "slug": "geo-limits",
+    "slug": "limits",
     "title": "GEO 做不到什么：五个不该承诺的效果",
-    "date": "2026-10-29"
+    "date": "2026-10-29",
+    "summary": "保证被提到、控制措辞、承诺排名、一周见效、精确归因——这五件事谁承诺都做不到。讲清 GEO 的边界，以及怎么判断一份承诺值不值得签。",
+    "section": "geo",
+    "path": "geo/limits.html"
   },
   {
     "id": "geo04",
-    "slug": "geo-keyword-content-distribution",
+    "slug": "keyword-content-distribution",
     "title": "GEO 执行：关键词、内容与分发怎么做",
-    "date": "2026-10-29"
+    "date": "2026-10-29",
+    "summary": "AI 的关键词查不到，只能推。从「主词根 × 用户意图」矩阵，到八类内容的引用强度排序，再到垂直媒体 60% 的分发结构，讲清一条可落地的执行链。",
+    "section": "geo",
+    "path": "geo/keyword-content-distribution.html"
   },
   {
     "id": "geo05",
-    "slug": "geo-first-90-days",
+    "slug": "first-90-days",
     "title": "GEO 三个月能做什么，不能做什么",
-    "date": "2026-10-29"
+    "date": "2026-10-29",
+    "summary": "12 周时间表：定标体检、修可抓取性、填意图空缺、复测调优。每阶段做什么、交付什么、能看到什么，以及三种三个月不够的情况。",
+    "section": "geo",
+    "path": "geo/first-90-days.html"
   }
 ]

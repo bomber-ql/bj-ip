@@ -72,6 +72,7 @@ main {
     font-size: 3.5em;
     font-weight: bold;
     color: #ffffff;
+    margin-bottom: 18px;
 }
 
 /* 分类导航 */
@@ -210,6 +211,97 @@ main {
 .brand-strategy-tag {
     background: #27ae60;
     color: white;
+}
+
+/* GEO 分类标签：蓝，和另外三类区分开 */
+.geo-tag {
+    background: #2a6df4;
+    color: #fff;
+}
+
+/* 栏目页顶部的 GEO 专题条：给 5 篇文章一个可见的收口 */
+.topic-strip {
+    max-width: 1100px;
+    margin: 0 auto 8px;
+    padding: 26px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    background: #f4f8ff;
+    border-left: 3px solid #2a6df4;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.topic-kicker {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #2a6df4;
+    font-weight: 700;
+}
+
+.topic-strip h2 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    color: #101010;
+}
+
+.topic-strip p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: #3d4a5c;
+}
+
+.topic-strip p strong {
+    color: #101010;
+}
+
+/* 数字和量词别在中间断行（窄屏会把「5 篇」拆成两行） */
+.topic-strip .nb {
+    white-space: nowrap;
+}
+
+.topic-go {
+    flex: 0 0 auto;
+    display: inline-block;
+    padding: 12px 22px;
+    background: #101010;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.25s ease;
+}
+
+.topic-go:hover {
+    background: #2a6df4;
+}
+
+@media (max-width: 768px) {
+    .topic-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 22px 20px;
+        margin: 0 20px 8px;
+    }
+
+    .topic-strip h2 {
+        font-size: 1.05rem;
+    }
+
+    .topic-go {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
 }
 
 .brand-activity-tag {
@@ -492,6 +584,11 @@ body.article-page .breadcrumb span:last-child {
     line-height: 1.9;
     color: #555;
     text-align: center;
+}
+
+/* 栏目页是黑底，导语用 #555 对比度不够，改成浅灰 */
+body:not(.article-page) .page-intro {
+    color: #b4b4b4;
 }
 
 .tag-plain {
@@ -861,5 +958,188 @@ table.geo-table td:first-child {
     .brand-view::before {
         font-size: 64px;
         left: 12px;
+    }
+}
+
+/* ============================================================
+   GEO 独立栏目 /geo/（2026-12）
+   GEO 是产品线内容，不再混在洞察 blog 的列表里，
+   所以这里单独一套页头、列表与跨栏提示的样式。
+   ============================================================ */
+
+.geo-lead {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto 28px;
+    padding: 24px 28px;
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 3px solid #2a6df4;
+    border-radius: 10px;
+}
+
+.geo-lead-kicker {
+    margin: 0 0 10px;
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    color: #8fb4ff;
+}
+
+.geo-lead p {
+    margin: 0;
+    color: #cfcfcf;
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+.geo-lead p strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.geo-read {
+    width: 100%;
+    margin: 8px 0 26px;
+}
+
+.geo-read h2 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    margin: 0 0 12px;
+}
+
+.geo-read-note {
+    max-width: 780px;
+    margin: 0 0 18px;
+    color: #a9a9a9;
+    font-size: 0.92rem;
+    line-height: 1.85;
+}
+
+.geo-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.geo-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 22px 26px;
+    height: auto;
+}
+
+.geo-num {
+    flex: 0 0 auto;
+    min-width: 2.1em;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #c3d3ee;
+}
+
+.geo-body {
+    min-width: 0;
+}
+
+.geo-item h2 {
+    margin: 0 0 7px;
+    font-size: 1.12rem;
+    line-height: 1.45;
+}
+
+.geo-note {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* 两个栏目之间的相互指路：一行字，不做大块专题条 */
+.section-cross {
+    width: 100%;
+    margin: 30px 0 0;
+    padding: 20px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.section-cross p {
+    margin: 0;
+    color: #b8b8b8;
+    font-size: 0.93rem;
+    line-height: 1.85;
+}
+
+.section-cross strong {
+    color: #e8e8e8;
+    font-weight: 600;
+}
+
+.section-cross a {
+    color: #8fb4ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .geo-lead {
+        padding: 20px 20px;
+        border-radius: 8px;
+    }
+    .geo-lead p {
+        font-size: 0.94rem;
+        line-height: 1.8;
+    }
+    .geo-read h2 {
+        font-size: 1.24rem;
+    }
+    .geo-item {
+        gap: 14px;
+        padding: 18px 20px;
+    }
+    .geo-num {
+        font-size: 1.15rem;
+        min-width: 1.9em;
+    }
+    .geo-item h2 {
+        font-size: 1.02rem;
+    }
+    .section-cross {
+        padding: 18px 20px;
+    }
+}
+
+/* 窄屏：栏目页标题与导语（insights / geo 共用） */
+@media (max-width: 768px) {
+    body:not(.article-page) .page-intro {
+        text-align: left;
+        padding: 0 4px;
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.65em;
+        line-height: 1.3;
+    }
+}
+
+/* 76 8以下：容器块统一留 20px，与蓝色导流条对齐；按钮不再撑满整行 */
+@media (max-width: 768px) {
+    .geo-lead,
+    .geo-read,
+    .geo-list,
+    .section-cross {
+        width: calc(100% - 40px);
+    }
+    .topic-go {
+        width: auto;
+        min-width: 148px;
     }
 }

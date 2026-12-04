@@ -12,6 +12,7 @@
 """
 
 import base64
+import datetime
 import json
 import re
 import sys
@@ -31,11 +32,12 @@ QUALITY = 82
 # 文章 id -> 语义化 slug（新增文章时在这里补一行，或留空自动生成）
 SLUG_MAP = {
     "ip01": "ip-creation-framework",
-    "geo01": "geo-website-audit",
-    "geo02": "geo-kpi-metrics",
-    "geo03": "geo-limits",
-    "geo04": "geo-keyword-content-distribution",
-    "geo05": "geo-first-90-days",
+    # GEO 是独立栏目，所以 slug 不再带 geo- 前缀（否则出现 /geo/geo-xxx）
+    "geo01": "website-audit",
+    "geo02": "kpi-metrics",
+    "geo03": "limits",
+    "geo04": "keyword-content-distribution",
+    "geo05": "first-90-days",
     "article-miqvvmld-1osi": "overseas-brand-global-media",
     "article-mhqo73q0-csd8": "digital-marketing-transformation",
     "article-mhq9eitm-3wrg": "overseas-ecommerce-brand-strategy",
@@ -44,6 +46,24 @@ SLUG_MAP = {
 
 # 不进入 sitemap / 列表页的文章（内容未确认发布时放这里）
 UNPUBLISHED = set()
+
+# 两个栏目各自独立：GEO 是产品线内容，入口在 /geo/；其余是品牌 blog
+SECTION_GEO, SECTION_INSIGHTS = "geo", "insights"
+SECTION_META = {
+    SECTION_INSIGHTS: {
+        "name": "全域智能洞察", "href": "/insights.html",
+        "back": "返回全部洞察",
+    },
+    SECTION_GEO: {
+        "name": "GEO", "href": "/geo/",
+        "back": "返回 GEO 栏目",
+    },
+}
+
+
+def section_of(a: dict) -> str:
+    """带 GEO 标签的文章归入独立栏目，其余留在洞察 blog。"""
+    return SECTION_GEO if "GEO" in a.get("tags", []) else SECTION_INSIGHTS
 
 
 def slugify(article_id: str) -> str:
@@ -231,8 +251,10 @@ def render_points(content: str) -> str:
             f'<p class="kp-title">本文要点</p><ol>{lis}</ol></nav>')
 
 
-def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related: list) -> str:
-    url = f"{SITE}/insights/{slug}.html"
+def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related: list,
+               section: str = SECTION_INSIGHTS) -> str:
+    sec = SECTION_META[section]
+    url = f"{SITE}/{section}/{slug}.html"
     title = a["title"]
     date = a.get("date", "")
     author = a.get("author") or BRAND
@@ -241,7 +263,8 @@ def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related:
                  if _faq else '')
 
     tags = [t for t in a.get("tags", []) if len(t) <= 12 and not t.startswith("一、")]
-    ccls = {"数据洞察": "data-insight-tag", "品牌策略": "brand-strategy-tag", "品牌活动": "brand-activity-tag"}
+    ccls = {"GEO": "geo-tag", "数据洞察": "data-insight-tag", "品牌策略": "brand-strategy-tag",
+            "品牌活动": "brand-activity-tag"}
     tag_html = "".join(
         f'<span class="article-tag {ccls[t]}">{esc(t)}</span>' if t in ccls
         else f'<span class="article-tag">{esc(t)}</span>' for t in tags)
@@ -268,7 +291,7 @@ def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "主页", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": "全域智能洞察", "item": f"{SITE}/insights.html"},
+            {"@type": "ListItem", "position": 2, "name": sec["name"], "item": f"{SITE}{sec['href']}"},
             {"@type": "ListItem", "position": 3, "name": title, "item": url},
         ],
     }
@@ -276,7 +299,7 @@ def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related:
     related_html = ""
     if related:
         items = "".join(
-            f'<li><a href="/insights/{r["slug"]}.html">{esc(r["title"])}</a></li>' for r in related
+            f'<li><a href="/{section}/{r["slug"]}.html">{esc(r["title"])}</a></li>' for r in related
         )
         related_html = f'<aside class="related-posts"><h2>继续阅读</h2><ul>{items}</ul></aside>'
 
@@ -315,7 +338,7 @@ def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related:
 <div id="header-placeholder">{load_partial("header.html")}</div>
 
 <main>
-<div class="breadcrumb" role="navigation" aria-label="面包屑"><a href="/">主页</a><span>/</span><a href="/insights.html">全域智能洞察</a><span>/</span><span>{esc(title)}</span></div>
+<div class="breadcrumb" role="navigation" aria-label="面包屑"><a href="/">主页</a><span>/</span><a href="{sec['href']}">{sec['name']}</a><span>/</span><span>{esc(title)}</span></div>
 <article id="article-content">
 <div class="article-header">
 <h1>{esc(title)}</h1>
@@ -326,7 +349,7 @@ def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related:
 {content}
 </article>
 {related_html}
-<div class="article-footer-nav"><a href="/insights.html" class="read-more">&larr; 返回全部洞察</a></div>
+<div class="article-footer-nav"><a href="{sec['href']}" class="read-more">&larr; {sec['back']}</a></div>
 </main>
 
 <div id="footer-placeholder">{load_partial("footer.html")}</div>
@@ -336,12 +359,17 @@ def build_page(a: dict, content: str, slug: str, desc: str, cover: str, related:
 
 
 def build_insights_page(articles: list, built: list) -> None:
-    """把 insights.html 重写成静态列表：内容写在 HTML 里，JS 只做筛选增强。"""
+    """把 insights.html 重写成静态列表：内容写在 HTML 里，JS 只做筛选增强。
+
+    GEO 文章不在本页出现——它们是独立栏目，见 build_geo_index()。
+    """
     by_id = {b["id"]: b for b in built}
     cats = ["数据洞察", "品牌策略", "品牌活动"]
+    listed = [a for a in articles if section_of(a) == SECTION_INSIGHTS]
+    geo_count = sum(1 for a in articles if section_of(a) == SECTION_GEO)
 
     cards = []
-    for a in sorted(articles, key=lambda x: x.get("date", ""), reverse=True):
+    for a in sorted(listed, key=lambda x: x.get("date", ""), reverse=True):
         b = by_id.get(a["id"])
         if not b:
             continue
@@ -353,28 +381,50 @@ def build_insights_page(articles: list, built: list) -> None:
         other_html = "".join(f'<span class="tag-plain">{esc(t)}</span>' for t in other[:4])
         lead = (a.get("summary") or "").strip()
         cards.append(f"""      <article class="article-entry" data-tags="{esc(' '.join(tags))}">
-        <h2><a href="/insights/{b['slug']}.html">{esc(a['title'])}</a></h2>
-        <p class="article-meta">发布于 {a.get('date','')} · 作者：{esc(a.get('author') or BRAND)}</p>
+        <h2><a href="/{b['path']}">{esc(a['title'])}</a></h2>
+        <p class="article-meta">发布于 <time datetime="{a.get('date','')}">{a.get('date','')}</time> · 作者：{esc(a.get('author') or BRAND)}</p>
         <div class="article-tags">{chips}{other_html}</div>
         <p class="article-summary">{esc(lead)}</p>
-        <a href="/insights/{b['slug']}.html" class="read-more">阅读全文 &rarr;</a>
+        <a href="/{b['path']}" class="read-more">阅读全文 &rarr;</a>
       </article>""")
 
+    ordered = [by_id[a["id"]] for a in sorted(listed, key=lambda x: x.get("date", ""), reverse=True) if a["id"] in by_id]
+    today = datetime.date.today().isoformat()
     ld = {
         "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "全域智能洞察",
-        "url": f"{SITE}/insights.html",
-        "inLanguage": "zh-CN",
-        "isPartOf": {"@type": "WebSite", "url": f"{SITE}/"},
-        "mainEntity": {
-            "@type": "ItemList",
-            "itemListElement": [
-                {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/insights/{b['slug']}.html",
-                 "name": b["title"]}
-                for i, b in enumerate([by_id[a["id"]] for a in articles if a["id"] in by_id])
-            ],
-        },
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": f"{SITE}/insights.html#page",
+                "name": "全域智能洞察",
+                "url": f"{SITE}/insights.html",
+                "description": "怡亚科技的营销方法论栏目：品牌策略、数据洞察、品牌活动与出海传播，每篇来自真实项目，写清做过什么、踩过哪些坑、可复用的框架。",
+                "inLanguage": "zh-CN",
+                "dateModified": today,
+                "isPartOf": {"@type": "WebSite", "url": f"{SITE}/"},
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListOrder": "https://schema.org/ItemListOrderDescending",
+                    "numberOfItems": len(ordered),
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": i + 1,
+                         "url": f"{SITE}/{b['path']}",
+                         "name": b["title"],
+                         "description": (b.get("summary") or "")[:120],
+                         "datePublished": b.get("date")}
+                        for i, b in enumerate(ordered)
+                    ],
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{SITE}/insights.html#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "主页", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "全域智能洞察", "item": f"{SITE}/insights.html"},
+                ],
+            },
+        ],
     }
 
     html = f"""<!DOCTYPE html>
@@ -382,8 +432,8 @@ def build_insights_page(articles: list, built: list) -> None:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全域智能洞察 - 品牌营销方法论与行业观点 | {BRAND}</title>
-<meta name="description" content="怡亚科技的全域智能洞察栏目：分享品牌策略、数据洞察与品牌活动的实战方法论，涵盖IP打造、出海媒体链接、数字化营销变革等主题。">
+<title>全域智能洞察：品牌策略与营销方法论 | {BRAND}</title>
+<meta name="description" content="怡亚科技的营销方法论栏目：品牌策略、数据洞察、品牌活动与出海传播。写品牌定位怎么定、IP 怎么建、活动怎么把一次变成一串、出海怎么找媒体，每篇都来自真实项目。目前共 {len(cards)} 篇。">
 <meta name="author" content="{BRAND}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{SITE}/insights.html">
@@ -395,10 +445,11 @@ def build_insights_page(articles: list, built: list) -> None:
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="全域智能洞察 - 品牌营销方法论与行业观点">
-<meta property="og:description" content="品牌策略、数据洞察与品牌活动的实战方法论。">
+<meta property="og:title" content="全域智能洞察：品牌策略与营销方法论">
+<meta property="og:description" content="品牌策略、数据洞察、品牌活动与出海传播的实战方法论。">
 <meta property="og:url" content="{SITE}/insights.html">
 <meta property="og:image" content="{SITE}/img/og-cover.jpg">
+<meta property="og:image:alt" content="怡亚科技全域智能洞察栏目">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}/img/og-cover.jpg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -409,7 +460,7 @@ def build_insights_page(articles: list, built: list) -> None:
 <main>
   <div class="content-container">
     <h1 class="page-title">全域智能洞察</h1>
-    <p class="page-intro">这里记录怡亚科技在品牌策略、数据洞察与品牌活动上的实战方法。每篇文章都来自真实项目：我们做过什么、踩过哪些坑、可复用的框架是什么。适合正在做品牌升级、内容体系搭建或出海传播的团队参考。</p>
+    <p class="page-intro">怡亚科技的营销方法论栏目：品牌策略、数据洞察、品牌活动与出海传播。每篇都来自真实项目，写清做过什么、踩过哪些坑、能复用的框架是什么，不做行业趋势综述。目前共 {len(cards)} 篇。</p>
   </div>
 
   <div class="category-nav" role="tablist" aria-label="按分类筛选">
@@ -423,6 +474,10 @@ def build_insights_page(articles: list, built: list) -> None:
 {chr(10).join(cards)}
   </div>
   <p class="no-articles" id="empty-tip" hidden>该分类下暂无文章。</p>
+
+  <aside class="section-cross">
+    <p><strong>GEO（生成式引擎优化）</strong>是独立栏目，不在这个列表里：诊断、KPI、执行与时间表共 {geo_count} 篇，单独放在 <a href="/geo/">GEO 栏目</a>；要直接测自己的官网，去 <a href="https://www.aigce.cn/" target="_blank" rel="noopener">AIGCE</a>。</p>
+  </aside>
 
 </main>
 
@@ -448,7 +503,186 @@ def build_insights_page(articles: list, built: list) -> None:
 </html>
 """
     (ROOT / "insights.html").write_text(html, encoding="utf-8")
-    print(f"  ✓ insights.html（{len(cards)} 篇文章静态渲染，含筛选增强）")
+    print(f"  ✓ insights.html（{len(cards)} 篇品牌文章，GEO 已移出）")
+
+
+
+# GEO 栏目的推荐阅读顺序与每篇的定位（新加文章不在表里时按日期补到末尾）
+GEO_ORDER = ["geo01", "geo02", "geo03", "geo04", "geo05"]
+GEO_STAGE = {
+    "geo01": ("诊断", "先判断该改哪儿，别从写文章开始"),
+    "geo02": ("指标", "定清楚什么算有效，免得月底扯皮"),
+    "geo03": ("边界", "先划边界，知道哪些不能写进合同"),
+    "geo04": ("执行", "决定写什么、发到哪、谁来发"),
+    "geo05": ("节奏", "排时间表和预期，三个月能做到哪一步"),
+}
+
+
+def build_geo_index(articles: list, built: list) -> None:
+    """生成 /geo/ 栏目首页：GEO 是独立栏目，不混在洞察 blog 里。"""
+    by_id = {b["id"]: b for b in built}
+    geo = [by_id[i] for i in GEO_ORDER if i in by_id]
+    for b in built:  # 兜底：带 GEO 标签但不在预设顺序里的新文章
+        if b["section"] == SECTION_GEO and b not in geo:
+            geo.append(b)
+    if not geo:
+        print("  · 没有 GEO 文章，跳过 /geo/")
+        return
+
+    rows, items = [], []
+    for i, b in enumerate(geo):
+        stage, note = GEO_STAGE.get(b["id"], ("", (b.get("summary") or "")[:40]))
+        label = f"{i + 1} · {stage}" if stage else str(i + 1)
+        rows.append(
+            f'          <tr><td>{esc(label)}</td>'
+            f'<td><a href="/{b["path"]}">{esc(b["title"])}</a></td>'
+            f'<td>{esc(note)}</td></tr>')
+        items.append(f"""      <article class="article-entry geo-item">
+        <div class="geo-num">{i + 1:02d}</div>
+        <div class="geo-body">
+          <h2><a href="/{b['path']}">{esc(b['title'])}</a></h2>
+          <p class="geo-note">{esc(stage + ' · ' if stage else '')}{esc(note)}</p>
+        </div>
+      </article>""")
+
+    today = datetime.date.today().isoformat()
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": f"{SITE}/geo/#page",
+                "name": "GEO · 生成式引擎优化",
+                "url": f"{SITE}/geo/",
+                "description": "怡亚科技的 GEO 栏目：用 5 篇文章讲清官网诊断、KPI 口径、服务边界、执行链与三个月节奏，附官网可读性检测入口。",
+                "inLanguage": "zh-CN",
+                "dateModified": today,
+                "isPartOf": {"@type": "WebSite", "url": f"{SITE}/"},
+                "about": [{"@type": "Thing", "name": "生成式引擎优化",
+                           "alternateName": "GEO, Generative Engine Optimization"}],
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                    "numberOfItems": len(geo),
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": i + 1,
+                         "url": f"{SITE}/{b['path']}", "name": b["title"],
+                         "description": GEO_STAGE.get(b["id"], ("", "GEO 方法论"))[1]}
+                        for i, b in enumerate(geo)
+                    ],
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{SITE}/geo/#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "主页", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "GEO", "item": f"{SITE}/geo/"},
+                ],
+            },
+        ],
+    }
+
+    html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO 专栏：生成式引擎优化怎么做 | {BRAND}</title>
+<meta name="description" content="GEO（生成式引擎优化）是让 AI 在回答里检索到你、引用你、并且说对。怡亚科技的 GEO 栏目用 {len(geo)} 篇文章讲清官网诊断、KPI 口径、服务边界、执行链与三个月节奏，并附官网检测入口。">
+<meta name="author" content="{BRAND}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="{SITE}/geo/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/blog.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{BRAND}">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="GEO 专栏：生成式引擎优化怎么做">
+<meta property="og:description" content="诊断、KPI、边界、执行与三个月节奏，{len(geo)} 篇文章讲清 GEO 怎么做。">
+<meta property="og:url" content="{SITE}/geo/">
+<meta property="og:image" content="{SITE}/img/og-cover.jpg">
+<meta property="og:image:alt" content="怡亚科技 GEO 专栏">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}/img/og-cover.jpg">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<div id="header-placeholder">{load_partial("header.html")}</div>
+
+<main>
+  <div class="content-container">
+    <h1 class="page-title">GEO · 生成式引擎优化</h1>
+    <p class="page-intro">GEO（生成式引擎优化）是指调整网站内容和对外信源，让 AI 在回答问题时能检索到你、引用你，并且说的是对的。它改不了模型怎么想，只改变模型能拿到什么。这个栏目记录我们的做法：先诊断，再定指标，划清边界，然后才是写和发。</p>
+  </div>
+
+  <div class="geo-lead">
+    <p class="geo-lead-kicker">一句话答案</p>
+    <p>GEO 能改的只有三件事：AI 有没有检索到你、检索到之后有没有引用你、引用时说的是不是事实。这三件之外——模型的判断、客户的决策流程——它改不了。所以判断要不要做，只看一条：<strong>你的客户是不是已经在用 AI 问这类问题</strong>。是，就值得做；不是，先别做。</p>
+  </div>
+
+  <aside class="topic-strip">
+    <div class="topic-copy">
+      <p class="topic-kicker">先测一遍自己的站</p>
+      <h2>两分钟，看你的官网能不能被 AI 读懂</h2>
+      <p>输一个网址，出可读性与可引用性两份报告，不用注册。这是我们做诊断的第一步，也是每次复测的基线。检测与执行在 <strong>AIGCE</strong> 承接，它是怡亚科技的 GEO 服务品牌。</p>
+    </div>
+    <a class="topic-go" href="https://www.aigce.cn/" target="_blank" rel="noopener">去测一下 <span aria-hidden="true">&rarr;</span></a>
+  </aside>
+
+  <section class="geo-read">
+    <h2>{len(geo)} 篇，按这个顺序读</h2>
+    <p class="geo-read-note">顺序不是随便排的：先知道自己该改哪儿，才知道指标怎么定；知道边界，才不会把做不到的写进合同。跳着读容易只记住结论，不知道结论在什么条件下成立。</p>
+    <div class="geo-table-wrap">
+      <table class="geo-table">
+        <thead>
+          <tr><th>顺序</th><th>文章</th><th>解决什么问题</th></tr>
+        </thead>
+        <tbody>
+{chr(10).join(rows)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="geo-list">
+{chr(10).join(items)}
+  </div>
+
+  <section class="geo-read">
+    <h2>这个栏目写什么，不写什么</h2>
+    <div class="geo-table-wrap">
+      <table class="geo-table">
+        <thead>
+          <tr><th>写</th><th>不写</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>可复现的流程和判断标准</td><td>模型排名的玄学预测</td></tr>
+          <tr><td>我们自己项目里的数字和口径</td><td>没有出处的行业大盘</td></tr>
+          <tr><td>什么不该做、什么不该承诺</td><td>「三个月上首页」这类话术</td></tr>
+          <tr><td>工具里测出来的原始结果</td><td>换过一遍说法的成功案例</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="section-cross">
+    <p>栏目里是方法，落到自己站上是另一回事。诊断、内容生产、信源分发与每月复测在 <a href="https://www.aigce.cn/" target="_blank" rel="noopener">AIGCE</a>（怡亚科技的 GEO 服务品牌）承接。能承诺什么、不承诺什么，写在合同里——这份清单就是第 3 篇。</p>
+  </aside>
+</main>
+
+<div id="footer-placeholder">{load_partial("footer.html")}</div>
+</body>
+</html>
+"""
+    geo_dir = ROOT / "geo"
+    if not geo_dir.exists():
+        geo_dir.mkdir(parents=True)
+    (geo_dir / "index.html").write_text(html, encoding="utf-8")
+    print(f"  ✓ /geo/（{len(geo)} 篇文章，独立栏目）")
 
 
 
@@ -458,7 +692,7 @@ def sync_llms(articles: list, built: list) -> None:
     if not f.exists():
         return
     by_id = {b["id"]: b for b in built}
-    lines = []
+    ins_lines, geo_lines = [], []
     for a in sorted(articles, key=lambda x: x.get("date", ""), reverse=True):
         b = by_id.get(a["id"])
         if not b:
@@ -466,14 +700,16 @@ def sync_llms(articles: list, built: list) -> None:
         lead = (a.get("summary") or "").strip()
         if len(lead) > 60:
             lead = lead[:58] + "…"
-        lines.append(f'- [{a["title"]}]({SITE}/insights/{b["slug"]}.html)：{lead}')
-    block = "## 内容（全域智能洞察）\n\n" + "\n".join(lines)
+        line = f'- [{a["title"]}]({SITE}/{b["path"]})：{lead}'
+        (geo_lines if b["section"] == SECTION_GEO else ins_lines).append(line)
+    block = ("## 内容（全域智能洞察）\n\n" + "\n".join(ins_lines)
+             + "\n\n## 内容（GEO 专栏）\n\n" + "\n".join(geo_lines))
     text = f.read_text(encoding="utf-8")
     head = text.split("## 内容（全域智能洞察）")[0]
     tail = "## 引用说明"
     rest = text.split(tail, 1)[1] if tail in text else ""
     f.write_text(head + block + "\n\n" + tail + rest, encoding="utf-8")
-    print(f"  ✓ llms.txt 文章清单已同步（{len(lines)} 篇）")
+    print(f"  ✓ llms.txt 已同步（洞察 {len(ins_lines)} 篇 / GEO {len(geo_lines)} 篇）")
 
 
 
@@ -483,6 +719,8 @@ def build_sitemap_page() -> None:
         ("主要页面", ["index.html", "work.html", "vision.html", "contact.html"]),
         ("服务", ["services/index.html"] + sorted(
             f"services/{x.name}" for x in (ROOT / "services").glob("*.html") if x.name != "index.html")),
+        ("GEO", ["geo/index.html"] + sorted(
+            f"geo/{x.name}" for x in (ROOT / "geo").glob("*.html") if x.name != "index.html")),
         ("全域智能洞察", ["insights.html"] + sorted(
             f"insights/{x.name}" for x in (ROOT / "insights").glob("*.html"))),
     ]
@@ -493,6 +731,7 @@ def build_sitemap_page() -> None:
         "contact.html": "联系我们",
         "services/index.html": "服务总览",
         "insights.html": "全域智能洞察",
+        "geo/index.html": "GEO 专栏",
     }
 
     def label(path: str) -> str:
@@ -586,7 +825,10 @@ def main():
             print(f"  ! 找不到正文 {src}")
             continue
         built.append({"id": a["id"], "slug": slugify(a["id"]),
-                      "title": a["title"], "date": a.get("date", "")})
+                      "title": a["title"], "date": a.get("date", ""),
+                      "summary": a.get("summary", ""),
+                      "section": section_of(a),
+                      "path": f"{section_of(a)}/{slugify(a['id'])}.html"})
 
     # 第二轮才写页面，因为「继续阅读」需要全部 slug
     for b in built:
@@ -612,15 +854,20 @@ def main():
             cover = first.group(1)
         cover = SITE + cover
 
-        related = [r for r in built if r["id"] != b["id"]][:3]
-        html = build_page(a, content, b["slug"], desc, cover, related)
-        (out_dir / f"{b['slug']}.html").write_text(html, encoding="utf-8")
-        print(f"  ✓ /insights/{b['slug']}.html  ({len(html) // 1024}KB, 正文约 {len(plain_text(content))} 字)")
+        # 延伸阅读只在同栏目里找：GEO 推 GEO，blog 推 blog
+        related = [r for r in built if r["id"] != b["id"] and r["section"] == b["section"]][:3]
+        html = build_page(a, content, b["slug"], desc, cover, related, b["section"])
+        sect_dir = ROOT / b["section"]
+        if not sect_dir.exists():
+            sect_dir.mkdir(parents=True)
+        (sect_dir / f"{b['slug']}.html").write_text(html, encoding="utf-8")
+        print(f"  ✓ /{b['path']}  ({len(html) // 1024}KB, 正文约 {len(plain_text(content))} 字)")
 
     # sitemap
     pages = [("", "1.0", "weekly"), ("services/", "0.9", "monthly"),
              ("sitemap.html", "0.4", "monthly"),
              ("insights.html", "0.9", "weekly"),
+             ("geo/", "0.9", "weekly"),
              ("vision.html", "0.7", "monthly"), ("contact.html", "0.7", "monthly"),
              ("work.html", "0.6", "monthly")]
     for slug in ("brand-strategy", "brand-activation", "content-operation",
@@ -637,7 +884,7 @@ def main():
         if b["id"] in UNPUBLISHED:
             continue
         urls.append(f"""  <url>
-    <loc>{SITE}/insights/{b['slug']}.html</loc>
+    <loc>{SITE}/{b['path']}</loc>
     <lastmod>{b['date'] or __import__("datetime").date.today().isoformat()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -652,6 +899,7 @@ def main():
         json.dumps(built, ensure_ascii=False, indent=2), encoding="utf-8")
 
     build_insights_page(articles, built)
+    build_geo_index(articles, built)
     sync_llms(articles, built)
     build_sitemap_page()
 

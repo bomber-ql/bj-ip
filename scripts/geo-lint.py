@@ -137,7 +137,11 @@ def check(path: Path) -> dict:
 
 def main():
     key = sys.argv[1] if len(sys.argv) > 1 else None
-    files = [Path(p) for p in sorted(glob.glob(str(ROOT / "insights" / "*.html")))]
+    # 只给文章打分；栏目首页（insights.html / geo/index.html）不是文章，
+    # 它没有 FAQ、品牌观点这些文章模块，按这套标准打会一直不及格。
+    files = [Path(p) for p in sorted(glob.glob(str(ROOT / "insights" / "*.html")))
+             + sorted(glob.glob(str(ROOT / "geo" / "*.html")))
+             if Path(p).name != "index.html"]
     if key:
         files = [f for f in files if key in f.name]
     if not files:

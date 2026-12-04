@@ -20,22 +20,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // 导航链接高亮
+    // 导航链接高亮：按目录归属判断，栏目下的文章页也能点亮所属栏目
     const navLinks = document.querySelectorAll('nav a');
-    const currentPath = window.location.pathname.split('/').pop();
+    const path = window.location.pathname;
 
     navLinks.forEach(link => {
-        const linkPath = link.getAttribute('href').split('/').pop();
-        
-        // Default to index.html if path is empty
-        const pagePath = currentPath === '' ? 'index.html' : currentPath;
-
-        if (linkPath === pagePath) {
-            link.classList.add('active');
+        const href = link.getAttribute('href') || '';
+        let hit = false;
+        if (href === '/') {
+            hit = path === '/' || path === '/index.html';
+        } else if (href === '/insights.html') {
+            hit = path === '/insights.html' || path.startsWith('/insights/');
+        } else if (href === '/geo/') {
+            hit = path.startsWith('/geo/');
+        } else if (href === '/services/') {
+            hit = path.startsWith('/services/');
         } else {
-            link.classList.remove('active');
+            hit = path === href;
         }
-        
+        link.classList.toggle('active', hit);
+
         // 点击导航链接后关闭菜单
         link.addEventListener('click', function() {
             nav.classList.remove('active');
