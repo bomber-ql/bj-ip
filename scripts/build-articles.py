@@ -437,7 +437,6 @@ def build_insights_page(articles: list, built: list) -> None:
 <main>
   <div class="content-container">
     <h1 class="page-title">全域智能洞察</h1>
-    <p class="page-intro">怡亚科技的营销方法论栏目：品牌策略、数据洞察、品牌活动与出海传播。每篇都来自真实项目，写清做过什么、踩过哪些坑、能复用的框架是什么，不做行业趋势综述。目前共 {len(cards)} 篇。</p>
   </div>
 
   <div class="category-nav" role="tablist" aria-label="按分类筛选">
