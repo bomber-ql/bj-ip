@@ -38,5 +38,45 @@
     "date": "2025-11-08",
     "summary": "医美小会不是把发布会做小，是把预算集中在二十个最可能成交的人身上。含成本结构、名单筛选四条件、现场两小时流程与 72 小时跟进。",
     "path": "insights/medical-aesthetics-marketing.html"
+  },
+  {
+    "id": "geo01",
+    "slug": "geo-website-audit",
+    "title": "GEO 官网诊断：一份值钱的报告长什么样",
+    "date": "2026-10-29",
+    "summary": "判断一份 GEO 诊断值不值钱，看它能不能让你当场决定先做什么。技术体检单与商业诊断书的六个差别，以及该追问服务商的四句话。",
+    "path": "insights/geo-website-audit.html"
+  },
+  {
+    "id": "geo02",
+    "slug": "geo-kpi-metrics",
+    "title": "GEO 的 KPI 怎么设：三个指标与四种数字游戏",
+    "date": "2026-10-29",
+    "summary": "GEO 只有三个通行指标：提及率、TOP1/3/10 推荐率、信息准确率。关键是提问集、采样次数、模型范围必须签约前定死，否则数字不可比。附可写进合同的验收表。",
+    "path": "insights/geo-kpi-metrics.html"
+  },
+  {
+    "id": "geo03",
+    "slug": "geo-limits",
+    "title": "GEO 做不到什么：五个不该承诺的效果",
+    "date": "2026-10-29",
+    "summary": "保证被提到、控制措辞、承诺排名、一周见效、精确归因——这五件事谁承诺都做不到。讲清 GEO 的边界，以及怎么判断一份承诺值不值得签。",
+    "path": "insights/geo-limits.html"
+  },
+  {
+    "id": "geo04",
+    "slug": "geo-keyword-content-distribution",
+    "title": "GEO 执行：关键词、内容与分发怎么做",
+    "date": "2026-10-29",
+    "summary": "AI 的关键词查不到，只能推。从「主词根 × 用户意图」矩阵，到八类内容的引用强度排序，再到垂直媒体 60% 的分发结构，讲清一条可落地的执行链。",
+    "path": "insights/geo-keyword-content-distribution.html"
+  },
+  {
+    "id": "geo05",
+    "slug": "geo-first-90-days",
+    "title": "GEO 三个月能做什么，不能做什么",
+    "date": "2026-10-29",
+    "summary": "12 周时间表：定标体检、修可抓取性、填意图空缺、复测调优。每阶段做什么、交付什么、能看到什么，以及三种三个月不够的情况。",
+    "path": "insights/geo-first-90-days.html"
   }
 ]

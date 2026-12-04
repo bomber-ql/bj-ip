@@ -52,6 +52,31 @@
       "permanent": true
     },
     {
+      "source": "/geo/website-audit.html",
+      "destination": "/insights/geo-website-audit.html",
+      "permanent": true
+    },
+    {
+      "source": "/geo/kpi-metrics.html",
+      "destination": "/insights/geo-kpi-metrics.html",
+      "permanent": true
+    },
+    {
+      "source": "/geo/limits.html",
+      "destination": "/insights/geo-limits.html",
+      "permanent": true
+    },
+    {
+      "source": "/geo/keyword-content-distribution.html",
+      "destination": "/insights/geo-keyword-content-distribution.html",
+      "permanent": true
+    },
+    {
+      "source": "/geo/first-90-days.html",
+      "destination": "/insights/geo-first-90-days.html",
+      "permanent": true
+    },
+    {
       "source": "/geo/",
       "destination": "https://www.aigce.cn/index",
       "permanent": true
@@ -63,31 +88,6 @@
     },
     {
       "source": "/geo/:path*",
-      "destination": "https://www.aigce.cn/index",
-      "permanent": true
-    },
-    {
-      "source": "/insights/geo-website-audit.html",
-      "destination": "https://www.aigce.cn/index",
-      "permanent": true
-    },
-    {
-      "source": "/insights/geo-kpi-metrics.html",
-      "destination": "https://www.aigce.cn/index",
-      "permanent": true
-    },
-    {
-      "source": "/insights/geo-limits.html",
-      "destination": "https://www.aigce.cn/index",
-      "permanent": true
-    },
-    {
-      "source": "/insights/geo-keyword-content-distribution.html",
-      "destination": "https://www.aigce.cn/index",
-      "permanent": true
-    },
-    {
-      "source": "/insights/geo-first-90-days.html",
       "destination": "https://www.aigce.cn/index",
       "permanent": true
     }

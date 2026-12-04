@@ -32,6 +32,12 @@ QUALITY = 82
 # 文章 id -> 语义化 slug（新增文章时在这里补一行，或留空自动生成）
 SLUG_MAP = {
     "ip01": "ip-creation-framework",
+    # GEO 五篇放回洞察列表，slug 带 geo- 前缀，便于和品牌类文章区分
+    "geo01": "geo-website-audit",
+    "geo02": "geo-kpi-metrics",
+    "geo03": "geo-limits",
+    "geo04": "geo-keyword-content-distribution",
+    "geo05": "geo-first-90-days",
     "article-miqvvmld-1osi": "overseas-brand-global-media",
     "article-mhqo73q0-csd8": "digital-marketing-transformation",
     "article-mhq9eitm-3wrg": "overseas-ecommerce-brand-strategy",
