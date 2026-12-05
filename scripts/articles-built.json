@@ -158,5 +158,45 @@
     "date": "2026-12-05",
     "summary": "酒旅短视频一年被看 4025 亿次、搜 677 亿次，69% 用户因此想订房，32% 订单来自直播间。内容正在从营销费用变成销售渠道。",
     "path": "insights/hotel-content-commerce.html"
+  },
+  {
+    "id": "di11",
+    "slug": "birth-rate-baby-goods",
+    "title": "出生人口 792 万，婴童用品还卖给谁",
+    "date": "2026-12-05",
+    "summary": "出生人口两年少了 110 万，婴童用品线上仍有 400 亿元、6 亿件。增长不在大类，在夜用拉拉裤（+725.9%）、婴童纸品（+158.1%）、婴儿提篮（+141.2%）这些具体任务。",
+    "path": "insights/birth-rate-baby-goods.html"
+  },
+  {
+    "id": "di12",
+    "slug": "oral-care-repurchase",
+    "title": "90% 的人一年内换牙膏，品牌靠什么留人",
+    "date": "2026-12-05",
+    "summary": "牙膏占线上销售额 54.6%，同比只增 0.5%；增长在假牙清洁（+35.6%）、旅行装（+18.2%）、美白（+18.0%）。行业前三仅占 21.4%，这是一个没有忠诚、只有复购的市场。",
+    "path": "insights/oral-care-repurchase.html"
+  },
+  {
+    "id": "di13",
+    "slug": "fabric-care-fragrance-plateau",
+    "title": "香氛洗衣液卖到一半，增长为什么停了",
+    "date": "2026-12-05",
+    "summary": "香氛洗衣液占洗衣液 49.0%，增速却从 41.4% 掉到 6.5%；洗衣粉份额一年回升 5.2 个点。增量从「更香」转向「0 添加」「防静电」和内衣、祛味这些具体场景。",
+    "path": "insights/fabric-care-fragrance-plateau.html"
+  },
+  {
+    "id": "di14",
+    "slug": "humanoid-robot-consumer-gap",
+    "title": "机器人出货 1.91 万台，家里为什么还见不到",
+    "date": "2026-12-05",
+    "summary": "2026 上半年人形机器人出货 1.91 万台，超过上年全年；单价两年降 72% 到 16.64 万元。但只有 5% 的人计划一年内购买，62% 还在观望，已卖出的多数不干家务。",
+    "path": "insights/humanoid-robot-consumer-gap.html"
+  },
+  {
+    "id": "di15",
+    "slug": "crossborder-fulfillment-pod",
+    "title": "两天送不到就不买了，跨境生意怎么改",
+    "date": "2026-12-05",
+    "summary": "82% 的消费者要求两天内送达，69% 在延迟两天后不再复购；平台准时率红线已到 80%–90%。按需生产加 3D 打印，把毛利从不足 10% 拉到 200%–500% 的溢价。",
+    "path": "insights/crossborder-fulfillment-pod.html"
   }
 ]
