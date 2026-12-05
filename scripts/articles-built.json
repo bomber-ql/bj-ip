@@ -118,5 +118,45 @@
     "date": "2026-12-04",
     "summary": "日均打开 65.09 次、有效时长 274.72 分钟，一次停留只剩 4.2 分钟。内容要在前 3 秒成立，品牌资产从一支大片变成一组可复用的素材单元。",
     "path": "insights/attention-fragmentation.html"
+  },
+  {
+    "id": "di06",
+    "slug": "pet-cat-economy-premium",
+    "title": "猫粮卖到 500 元一袋，为什么还有人买",
+    "date": "2026-12-05",
+    "summary": "宠物猫 1.0410 亿只，连续五年多于狗。500 元以上价格带同比涨 97.33%，20 元以下跌 9.46%：成本推动与需求拉动同时在发生。",
+    "path": "insights/pet-cat-economy-premium.html"
+  },
+  {
+    "id": "di07",
+    "slug": "rice-fastfood-shakeout",
+    "title": "每新开 1.4 家店，就有 1 家关门",
+    "date": "2026-12-05",
+    "summary": "米饭快餐一年新开 32.3 万家、闭店 23.4 万家，连锁化率仅 25.2%。55.84% 门店人均 16–25 元，行业进入 20 元微利时代。",
+    "path": "insights/rice-fastfood-shakeout.html"
+  },
+  {
+    "id": "di08",
+    "slug": "aging-home-friendly-height",
+    "title": "3.23 亿老人，58.7% 的家不合适",
+    "date": "2026-12-05",
+    "summary": "60 岁以上人口 3.23 亿，90% 居家养老，58.7% 认为住房不适老。66.4% 把「友好高度」排第一，适老家居市场约 1500 亿元。",
+    "path": "insights/aging-home-friendly-height.html"
+  },
+  {
+    "id": "di09",
+    "slug": "beauty-channel-concentration",
+    "title": "6140 亿的美妆生意，79% 在线上",
+    "date": "2026-12-05",
+    "summary": "中国美妆 6140 亿元、增 12.1%，线上占 79%。抖音 31%、增 44%，阿里 −2%，百货 −8%。约一半消费者愿为成分透明付溢价。",
+    "path": "insights/beauty-channel-concentration.html"
+  },
+  {
+    "id": "di10",
+    "slug": "hotel-content-commerce",
+    "title": "4025 亿次播放之后，酒店卖的还是房间吗",
+    "date": "2026-12-05",
+    "summary": "酒旅短视频一年被看 4025 亿次、搜 677 亿次，69% 用户因此想订房，32% 订单来自直播间。内容正在从营销费用变成销售渠道。",
+    "path": "insights/hotel-content-commerce.html"
   }
 ]
