@@ -1,5 +1,53 @@
 [
   {
+    "id": "di21",
+    "slug": "auto-aftermarket-chain-efficiency",
+    "title": "门店多了 13%，维保生意却少了 4%",
+    "date": "2026-12-05",
+    "summary": "后市场连锁门店一年从 12.09 万家增至 13.66 万家、加盟 +39%、占比 41%；同期维保产值 1.15 万亿元、跌 4%。61% 企业利润增长，32% 持平，7% 下滑，分化从收入转到单店。",
+    "path": "insights/auto-aftermarket-chain-efficiency.html"
+  },
+  {
+    "id": "di22",
+    "slug": "robot-vacuum-first-purchase",
+    "title": "扫地机降了 6.2%，65% 的人还没买过",
+    "date": "2026-12-05",
+    "summary": "2026 年 1–9 月线上 129 亿元、382 万台，量额价齐降；但 65% 是首购，核心人群年转化率仅 9%–14%。45% 用过国补，需求被提前，不是饱和。",
+    "path": "insights/robot-vacuum-first-purchase.html"
+  },
+  {
+    "id": "di23",
+    "slug": "brand-value-penetration-power",
+    "title": "33,649 亿的品牌盘，涨的是这三种能力",
+    "date": "2026-12-05",
+    "summary": "上榜品牌总价值 33,649.87 亿元；增速前十宁德 +19%、蜜雪 +18%、海尔 +17%。涨的不是声量，是做实产业链、精透圈层、缩短响应。",
+    "path": "insights/brand-value-penetration-power.html"
+  },
+  {
+    "id": "di24",
+    "slug": "penetration-growth-brand-energy",
+    "title": "90% 的品牌增长，靠的是让更多人买",
+    "date": "2026-12-05",
+    "summary": "快消增长品牌中超九成靠扩大消费人群，只靠频次的仅 5%。伊利消费者触及数 11.53 亿次；势能是体验减期望，扩张快过交付就会反转。",
+    "path": "insights/penetration-growth-brand-energy.html"
+  },
+  {
+    "id": "di25",
+    "slug": "protein-powder-mass-nutrition",
+    "title": "蛋白粉卖到 387 亿，健身的人不够用了",
+    "date": "2026-12-05",
+    "summary": "2026 年规模 387 亿元、增 17.99%；健身人群占比 55%→38%，中老年 18%→30%，女性 31%→44%。泛健康 1.1 亿人，人均 0.8 公斤、增速 35%。",
+    "path": "insights/protein-powder-mass-nutrition.html"
+  },
+  {
+    "id": "di26",
+    "slug": "chocolate-occasion-commerce",
+    "title": "巧克力的钱，厚在 100 到 200 元这一段",
+    "date": "2026-12-05",
+    "summary": "松露在 100–200 元档占 31.3%，200 元以上仅 1.0%；抖音夹心翻倍、小红书黑巧加牛奶占 85%。卖得动的和被讨论的不是同一批。",
+    "path": "insights/chocolate-occasion-commerce.html"
+  },
+  {
     "id": "di16",
     "slug": "ai-animation-shortdrama-global",
     "title": "AI 动画月增近 200%，短剧出海换了打法",
